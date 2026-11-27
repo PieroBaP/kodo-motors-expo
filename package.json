@@ -1,0 +1,34 @@
+{
+  "name": "kodo-motors-expo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Presentación interactiva de Kodo Motors: cada pregunta arma una pieza del backend y muestra sus pruebas en vivo",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "deploy": "npm run check && npx wrangler pages deploy out --project-name kodo-motors-expo --branch main",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "3.4.19",
+    "typescript": "^5.5.0",
+    "vitest": "2.1.9"
+  }
+}
