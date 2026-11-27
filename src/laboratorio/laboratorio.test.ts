@@ -11,17 +11,14 @@ const reto = (cambios: Partial<Reto>): Reto => ({
 });
 
 describe('variables', () => {
-  test('la prueba de manejo cae en un día hábil, dentro de 30 días y con otra hora libre después', () => {
+  test('teléfonos y placa con formato válido; el teléfono nuevo nunca repite al del cliente', () => {
     for (let i = 0; i < 50; i++) {
-      const ahora = new Date(2026, 10, 26 + i, 10);
-      const v = crearVariables(ahora, () => (i % 10) / 10);
-      const fecha = new Date(`${v.fechaPrueba}T12:00:00`);
-      expect(fecha.getDay()).not.toBe(0);
-      expect((fecha.getTime() - ahora.getTime()) / 86400000).toBeLessThan(30);
-      expect(Number(String(v.horaOtra).slice(0, 2))).toBeLessThanOrEqual(16);
-      expect(String(v.licencia).toUpperCase()).toMatch(/^[A-Z]\d{8}$/);
-      expect(String(v.placa)).toMatch(/^[A-Z][A-Z0-9]{2}-\d{3}$/);
+      const v = crearVariables(new Date(2026, 10, 26, 10, 0, i, i * 37));
       expect(String(v.telefono)).toMatch(/^9\d{8}$/);
+      expect(String(v.telefonoNuevo)).toMatch(/^9\d{8}$/);
+      expect(v.telefonoNuevo).not.toBe(v.telefono);
+      expect(String(v.placa)).toMatch(/^[A-Z][A-Z0-9]{2}-\d{3}$/);
+      expect(String(v.codigo)).toMatch(/^[A-Z0-9]{3,20}$/);
     }
   });
 

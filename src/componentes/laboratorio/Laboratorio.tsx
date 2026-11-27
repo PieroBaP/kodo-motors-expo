@@ -15,7 +15,7 @@ import { RecorridoCodigo } from './RecorridoCodigo';
 
 const TOTAL_RETOS = SERVICIOS_LAB.reduce((n, s) => n + s.retos.length, 0);
 
-/** Laboratorio de los 4 servicios nuevos: código real a la izquierda, API real a la derecha. */
+/** Laboratorio de los 4 servicios del grupo: código real a la izquierda, API real a la derecha. */
 export function Laboratorio() {
   const [base, setBase] = useState(API_POR_DEFECTO);
   const [usuario, setUsuario] = useState<string | null>(null);
@@ -74,7 +74,8 @@ export function Laboratorio() {
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <Link href="/" className="font-mono text-xs text-tenue hover:text-formula">← Presentación</Link>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Laboratorio · los 4 servicios nuevos</h1>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Laboratorio · nuestros 4 servicios</h1>
+            <p className="text-sm text-formula/70">A la izquierda, el código real capa por capa. A la derecha, lo probamos en vivo contra la API.</p>
           </div>
           {usuario && (
             <p className="font-mono text-xs text-tenue">
@@ -108,12 +109,15 @@ export function Laboratorio() {
               })}
             </nav>
 
-            <section key={servicio.id} className="entrada space-y-1">
-              <p className="font-mono text-xs text-tenue">{servicio.ruta}</p>
-              <p className="text-lg font-medium sm:text-xl">
-                <span className="text-tenue">La regla: </span>
-                {servicio.regla}
-              </p>
+            <section key={servicio.id} className="entrada grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+              <div className="space-y-1">
+                <p className="font-mono text-xs text-tenue">Para qué sirve · {servicio.ruta}</p>
+                <p className="text-base text-formula/85">{servicio.proposito}</p>
+              </div>
+              <div className="space-y-1 border-borde sm:border-l sm:pl-4">
+                <p className="font-mono text-xs text-tenue">La regla que defendemos</p>
+                <p className="text-lg font-medium sm:text-xl">{servicio.regla}</p>
+              </div>
             </section>
 
             <div key={`vista-${servicio.id}`} className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">

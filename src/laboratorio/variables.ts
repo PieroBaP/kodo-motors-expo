@@ -10,30 +10,25 @@ function sumarDias(base: Date, dias: number): Date {
 }
 
 /**
- * Datos únicos de cada corrida (teléfono, placa, código) para poder repetir la demo sin choques,
- * y fechas calculadas desde hoy. La prueba de manejo cae en un día hábil y en horario de la sede (08:00 a 16:00).
+ * Datos únicos de cada corrida (teléfonos, placa, código) para poder repetir la demo sin choques,
+ * y fechas calculadas desde hoy.
  */
-export function crearVariables(ahora: Date, azar: () => number = Math.random): Variables {
+export function crearVariables(ahora: Date): Variables {
   const n = String(ahora.getTime());
   const sufijo = n.slice(-6);
-
-  const fecha = sumarDias(ahora, 2 + Math.floor(azar() * 20));
-  if (fecha.getDay() === 0) fecha.setDate(fecha.getDate() + 1);
-  const hora = 8 + Math.floor(azar() * 8); // 08 a 15: deja otra hora libre después
+  const ocho = Number(n.slice(-8));
   const codigo = `EXPO${sufijo}`;
 
   return {
     sufijo,
     telefono: `9${n.slice(-8)}`,
+    // Siempre distinto del anterior: el cliente de la expo y el de los retos de contactos no chocan
+    telefonoNuevo: `9${String((ocho + 1) % 1e8).padStart(8, '0')}`,
     placa: `E${n.slice(-5, -3)}-${n.slice(-3)}`,
     codigo,
     codigoMin: codigo.toLowerCase(),
-    licencia: `q${sufijo}00`,
     hoy: aISO(ahora),
     enUnMes: aISO(sumarDias(ahora, 30)),
-    fechaPrueba: aISO(fecha),
-    horaPrueba: `${dos(hora)}:00`,
-    horaOtra: `${dos(hora + 1)}:00`,
   };
 }
 

@@ -27,7 +27,7 @@ export function Portada({ alEmpezar }: { alEmpezar: () => void }) {
         </p>
       </div>
       <Link href="/laboratorio" className="self-start rounded-md border border-borde px-4 py-2 font-mono text-sm text-tenue transition-colors hover:border-formula/60 hover:text-formula">
-        Laboratorio · los 4 servicios nuevos →
+        Laboratorio · nuestros 4 servicios →
       </Link>
     </div>
   );

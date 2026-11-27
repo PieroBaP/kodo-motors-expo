@@ -1,9 +1,9 @@
 /**
- * Contrato del laboratorio: los 4 servicios nuevos contra la API REAL (no simulada).
+ * Contrato del laboratorio: los 4 servicios del grupo contra la API REAL (no simulada).
  * Cada servicio = recorrido por su código + retos estilo Hack The Box (provocar una respuesta y capturar la bandera).
  */
 
-export type IdServicio = 'promociones' | 'cotizaciones' | 'pruebas-manejo' | 'recordatorios';
+export type IdServicio = 'contactos' | 'promociones' | 'cotizaciones' | 'recordatorios';
 
 export type CapaLab = 'ruta' | 'validador' | 'controlador' | 'servicio' | 'repositorio' | 'modelo';
 
@@ -55,6 +55,8 @@ export interface ServicioLab {
   id: IdServicio;
   nombre: string;
   integrante: number;
+  /** Para qué existe el servicio, en una línea. */
+  proposito: string;
   /** La regla de negocio principal, en una línea. */
   regla: string;
   ruta: string;

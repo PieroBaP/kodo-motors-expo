@@ -9,8 +9,9 @@ Para retomar en otra sesión (nube o local). Fecha: 2026-11-27.
 
 ## Qué hay
 - `/` → presentación de 11 escenas (semanas 1–11), sin backend: la simulación corre en el navegador.
-- `/laboratorio` → los 4 servicios nuevos (promociones, cotizaciones, pruebas de manejo, recordatorios):
-  - Izquierda: código real del backend por capas (`src/laboratorio/datos/fragmentos.ts`, generado desde el backend).
+- `/laboratorio` → los 4 servicios del grupo (contactos, promociones, cotizaciones, recordatorios):
+  - Izquierda: código real del backend por capas (`src/laboratorio/datos/fragmentos.ts`, se regenera con
+    `npm run fragmentos` si cambian las líneas del backend).
   - Derecha: 19 retos contra la API real con banderas `KODO{…}` (`src/laboratorio/servicios/*.ts`).
   - El token vive solo en memoria; ante 401 se renueva con la cookie y se reintenta una vez.
 

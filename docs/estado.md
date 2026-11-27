@@ -1,6 +1,6 @@
 # Estado
 
-**Fase:** presentación (semanas 1 a 11) y laboratorio `/laboratorio` de los 4 servicios nuevos, listos.
+**Fase:** presentación (semanas 1 a 11) y laboratorio `/laboratorio` de los 4 servicios del grupo, listos.
 
 ## En curso
 —
@@ -12,6 +12,8 @@
 
 ## Hecho
 ### 2026-11-27 · Laboratorio
+- Servicios del grupo: contactos, promociones, cotizaciones y recordatorios (pruebas de manejo salió del laboratorio;
+  su API sigue en el backend). Generador de fragmentos en `scripts/fragmentos.cjs`.
 - `/laboratorio`: código real por capas + 19 retos contra la API real con banderas `KODO{…}`.
 - Vitest 105 en verde; los 19 retos pasan contra MySQL real (`LAB_API=1`). Ver `HANDOFF.md`.
 

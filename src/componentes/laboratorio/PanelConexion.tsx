@@ -30,7 +30,7 @@ export function PanelConexion({ base, conectando, error, alCambiarBase, alConect
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-tenue">Paso 0 · conectar</p>
         <h2 className="text-xl font-semibold">Entra a la API real</h2>
         <p className="text-sm text-formula/70">
-          Inicia sesión como admin. Se crea un cliente y un vehículo de prueba para los retos.
+          Inicia sesión como admin. Al entrar creamos un cliente con su auto para usarlo en los retos.
         </p>
       </div>
       <label className="block space-y-1">
